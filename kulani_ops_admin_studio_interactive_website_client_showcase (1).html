@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kulani Ops &amp; Admin Studio | Analytical Models &amp; Business Reporting (SA)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for Live Financial & Operational Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            slateDeep: '#091526',
+            navyCard: '#0F233C',
+            emeraldBrand: '#10B981',
+            goldAccent: '#D97706',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F4F7F6;
+      color: #0F172A;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Custom subtle grid background for hero */
+    .hero-grid {
+      background-image: radial-gradient(rgba(240, 180, 41, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    /* Custom range slider styling */
+    input[type="range"] {
+      accent-color: #122b26;
+    }
+    .dark-slider input[type="range"] {
+      accent-color: #f0b429;
+    }
+
+    /* Apple-Inspired Frosted Glassmorphic Surfaces & Tabs */
+    .apple-glass-nav {
+      background: rgba(18, 43, 38, 0.82);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .apple-glass-dark {
+      background: rgba(18, 43, 38, 0.62);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .apple-glass-light {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(18, 43, 38, 0.11);
+      box-shadow: 0 8px 30px -6px rgba(18, 43, 38, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .apple-segmented-track {
+      background: rgba(18, 43, 38, 0.06);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid rgba(18, 43, 38, 0.12);
+      box-shadow: inset 0 1px 2px rgba(18, 43, 38, 0.06);
+    }
+    .apple-segmented-track-dark {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .apple-tab-pill {
+      transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .apple-tab-active-light {
+      background: rgba(255, 255, 255, 0.94);
+      color: #122b26;
+      border: 1px solid rgba(18, 43, 38, 0.14);
+      box-shadow: 0 3px 10px rgba(18, 43, 38, 0.10), 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+    .apple-tab-inactive-light {
+      background: transparent;
+      color: #475569;
+      border: 1px solid transparent;
+    }
+    .apple-tab-inactive-light:hover {
+      background: rgba(255, 255, 255, 0.45);
+      color: #122b26;
+    }
+    .apple-tab-active-dark {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(240, 180, 41, 0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .apple-tab-inactive-dark {
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(226, 232, 240, 0.85);
+      border: 1px solid transparent;
+    }
+    .apple-tab-inactive-dark:hover {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#122b26] selection:text-[#f0b429]">
+
+  <!-- Toast Notification Banner (No alert() used anywhere) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="apple-glass-dark text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#f0b429] shrink-0"></span>
+      <p id="toastMessage" class="text-sm font-medium">Copied to clipboard!</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 apple-glass-nav text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Desktop Links (Apple-like Translucent Pill Track) -->
+      <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-200 apple-segmented-track-dark px-1.5 py-1 rounded-2xl">
+        <a href="#simulator" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-[#f0b429] transition">Live Workbook</a>
+        <a href="#sandbox" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-[#f0b429] transition">Econ &amp; Calc Sandbox</a>
+        <a href="#services" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-[#f0b429] transition">Services &amp; Quote</a>
+        <a href="#booking" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-[#f0b429] transition text-[#f0b429] font-semibold">Book / Enquire</a>
+        <a href="#process" class="px-3 py-1.5 rounded-xl hover:bg-white/10 hover:text-[#f0b429] transition">How We Work</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button onclick="openPlaybookModal()" class="hidden sm:inline-flex text-amber-200 hover:text-white transition items-center gap-1.5 text-xs border border-[#f0b429]/40 bg-[#f0b429]/15 backdrop-blur-md px-3 py-1.5 rounded-xl font-medium">
+          <span>Founder Playbook</span>
+        </button>
+        <a href="#booking" class="bg-[#f0b429] hover:bg-amber-300 text-[#122b26] font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl transition shadow-lg shadow-black/25">
+          Book / Enquire
+        </a>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl text-slate-200 hover:bg-white/10">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#122b26]/95 backdrop-blur-xl border-b border-white/15 px-4 pt-2 pb-4 space-y-1.5 text-sm">
+      <a href="#simulator" class="block py-2 px-3 rounded-xl hover:bg-white/10 text-slate-100">Live Workbook Demo</a>
+      <a href="#sandbox" class="block py-2 px-3 rounded-xl hover:bg-white/10 text-slate-100">Economics &amp; Calculator Sandbox</a>
+      <a href="#services" class="block py-2 px-3 rounded-xl hover:bg-white/10 text-slate-100">Services &amp; Pricing (ZAR)</a>
+      <a href="#booking" class="block py-2 px-3 rounded-xl bg-[#f0b429]/20 text-[#f0b429] font-semibold">Book Consultation / Leave Details</a>
+      <a href="#stack" class="block py-2 px-3 rounded-xl hover:bg-white/10 text-slate-100">Software &amp; Web Stack</a>
+      <a href="#process" class="block py-2 px-3 rounded-xl hover:bg-white/10 text-slate-100">How We Work</a>
+      <button onclick="openPlaybookModal()" class="w-full text-left py-2 px-3 rounded-xl bg-[#f0b429]/15 text-amber-200 border border-[#f0b429]/40 font-medium">
+        Open Founder Outreach &amp; Ops Playbook
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section class="bg-[#0d1f1b] text-white hero-grid relative overflow-hidden border-b border-white/10">
+    <!-- Ambient Frosted Glow Orbs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-[#f0b429]/12 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Featured Official Brand Lockup Card on Dark Hero -->
+          <div class="inline-flex items-center gap-3.5 rounded-2xl apple-glass-dark px-4 py-2.5">
+            <span class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#122b26] ring-1 ring-white/25 shadow-inner">
+              <svg viewBox="0 0 64 64" class="h-full w-full" role="img" aria-label="Kulani Ops & Admin Studio official badge">
+                <rect x="0" y="0" width="64" height="64" rx="14" fill="#122b26" />
+                <path d="M16 14h6.5v17.2L37.8 14h7.8L30.2 30.6 46.5 50h-8.1L25.6 34.4 22.5 37.7V50H16V14z" fill="#ffffff" />
+                <rect x="37" y="7" width="20" height="20" rx="4.5" fill="#f0b429" stroke="#122b26" stroke-width="2.5" />
+                <path d="M42.2 17.3l3.1 3.2 6.5-6.8" fill="none" stroke="#122b26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span class="flex flex-col">
+              <span class="font-display font-extrabold text-sm sm:text-base text-white tracking-tight leading-tight">
+                Kulani Ops &amp; Admin Studio
+              </span>
+              <span class="mt-1 h-[3px] w-20 rounded-full bg-[#f0b429]"></span>
+              <span class="text-[11px] text-slate-300 mt-1">Johannesburg • Pretoria • Remote Across South Africa</span>
+            </span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.3rem] font-extrabold tracking-tight leading-[1.12]">
+            Clean data, economic clarity, <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#f0b429] via-amber-200 to-emerald-300">custom calculators &amp; modern websites.</span>
+          </h1>
+
+          <p class="text-slate-200/90 text-base sm:text-lg max-w-2xl leading-relaxed">
+            I’m <strong class="text-white">Kulani</strong>, founder of <strong class="text-white">Kulani Ops &amp; Admin Studio</strong>. We build analytical Excel/Sheets models, applied economics &amp; pricing studies, interactive web/spreadsheet calculators, high-converting business websites, and monthly &amp; annual executive reports.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+            <a href="#booking" class="inline-flex items-center justify-center gap-2 bg-[#f0b429] hover:bg-amber-300 text-[#122b26] font-extrabold px-6 py-3.5 rounded-2xl transition shadow-lg shadow-black/30 text-sm sm:text-base">
+              <span>Book a Consultation / Enquire</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="#simulator" class="inline-flex items-center justify-center gap-2 apple-glass-dark hover:bg-white/15 text-white font-semibold px-6 py-3.5 rounded-2xl transition text-sm sm:text-base">
+              <span>Explore Live Demo &amp; Calculators</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges / Key Offerings -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+            <div class="apple-glass-dark rounded-2xl p-3.5">
+              <div class="text-[#f0b429] font-display font-bold text-base sm:text-lg">Excel &amp; BI</div>
+              <div class="text-xs text-slate-300 mt-0.5">5-Tab Models &amp; Reports</div>
+            </div>
+            <div class="apple-glass-dark rounded-2xl p-3.5">
+              <div class="text-emerald-300 font-display font-bold text-base sm:text-lg">Economics</div>
+              <div class="text-xs text-slate-300 mt-0.5">Pricing &amp; Break-Even</div>
+            </div>
+            <div class="apple-glass-dark rounded-2xl p-3.5">
+              <div class="text-[#f0b429] font-display font-bold text-base sm:text-lg">Calculators</div>
+              <div class="text-xs text-slate-300 mt-0.5">Custom Web &amp; Sheet Tools</div>
+            </div>
+            <div class="apple-glass-dark rounded-2xl p-3.5">
+              <div class="text-emerald-300 font-display font-bold text-base sm:text-lg">Websites</div>
+              <div class="text-xs text-slate-300 mt-0.5">Modern Client Portals</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Card: Executive Snapshot Preview -->
+        <div class="lg:col-span-5">
+          <div class="apple-glass-dark rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-[#f0b429] font-semibold">Live Client Output Preview</span>
+                <h2 class="text-base font-bold text-white">Executive_Dashboard (ZAR)</h2>
+              </div>
+              <span class="text-xs bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 backdrop-blur-md px-2.5 py-1 rounded-xl font-medium">
+                Auto-Reconciled
+              </span>
+            </div>
+
+            <!-- Simulated KPI Grid -->
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-black/25 backdrop-blur-md border border-white/10 rounded-2xl p-3.5">
+                <span class="text-xs text-slate-300">Monthly Revenue</span>
+                <div class="text-xl font-display font-bold text-white mt-1">R148,500</div>
+                <span class="text-[11px] text-emerald-300 font-medium">+12.4% vs prior mo</span>
+              </div>
+              <div class="bg-black/25 backdrop-blur-md border border-white/10 rounded-2xl p-3.5">
+                <span class="text-xs text-slate-300">Gross Margin %</span>
+                <div class="text-xl font-display font-bold text-emerald-300 mt-1">46.8%</div>
+                <span class="text-[11px] text-slate-300">After direct COGS &amp; fees</span>
+              </div>
+              <div class="bg-black/25 backdrop-blur-md border border-white/10 rounded-2xl p-3.5">
+                <span class="text-xs text-slate-300">Net Cashflow</span>
+                <div class="text-xl font-display font-bold text-white mt-1">R34,200</div>
+                <span class="text-[11px] text-emerald-300 font-medium">Healthy runway</span>
+              </div>
+              <div class="bg-black/25 backdrop-blur-md border border-white/10 rounded-2xl p-3.5">
+                <span class="text-xs text-slate-300">Rolling 12M Turnover</span>
+                <div class="text-xl font-display font-bold text-[#f0b429] mt-1">R1,640,000</div>
+                <span class="text-[11px] text-slate-300">Threshold monitored</span>
+              </div>
+            </div>
+
+            <!-- 4-Bullet Executive Briefing Preview -->
+            <div class="bg-black/25 backdrop-blur-md border border-white/10 rounded-2xl p-4 space-y-2">
+              <div class="text-xs font-semibold text-slate-200 uppercase tracking-wider">Monthly 4-Bullet Owner Briefing</div>
+              <ul class="text-xs text-slate-200 space-y-1.5">
+                <li class="flex items-start gap-2"><span class="text-emerald-300 font-bold">✓</span> <span>Top 20% of SKUs drove 78% of gross profit this month.</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#f0b429] font-bold">!</span> <span>R14,200 in invoices aged 30+ days flagged for follow-up.</span></li>
+                <li class="flex items-start gap-2"><span class="text-emerald-300 font-bold">→</span> <span>Accountant-ready ledger exported &amp; backed up cleanly.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. INTERACTIVE LIVE WORKBOOK & DASHBOARD SIMULATOR -->
+  <section id="simulator" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-8">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#122b26] bg-[#f0b429]/25 px-2.5 py-1 rounded-lg">Interactive Showcase</span>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">See How Your Raw Data Transforms</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">
+        Test a live simulation of our flagship workbook (<code>KulaniOps_Demo_ProfitAndCashflow_v1.xlsx</code>). Switch between South African business presets using the translucent Apple-style pill tabs, adjust monthly sliders, and inspect the 5-tab model or our 6–8 page Annual Compiled Report.
+      </p>
+    </div>
+
+    <!-- Apple-Style Frosted Segmented Control for Business Presets -->
+    <div class="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl apple-segmented-track mb-6">
+      <button onclick="applyPreset('retail')" id="preset-retail" class="preset-btn apple-tab-pill apple-tab-active-light px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+        Retail &amp; E-Commerce Boutique
+      </button>
+      <button onclick="applyPreset('service')" id="preset-service" class="preset-btn apple-tab-pill apple-tab-inactive-light px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+        Service &amp; Consulting Studio
+      </button>
+      <button onclick="applyPreset('food')" id="preset-food" class="preset-btn apple-tab-pill apple-tab-inactive-light px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+        Food &amp; Hospitality Spot
+      </button>
+    </div>
+
+    <!-- Main Simulator Grid -->
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Interactive Controls (Sliders) -->
+      <div class="lg:col-span-4 apple-glass-light rounded-3xl p-5 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-200/70 pb-3">
+          <h3 class="font-bold text-slate-900 text-base">Monthly Inputs (ZAR)</h3>
+          <span class="text-xs text-[#122b26] bg-[#122b26]/10 px-2.5 py-1 rounded-xl font-semibold">Live Recalculation</span>
+        </div>
+
+        <!-- Revenue Slider -->
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="simRev" class="text-slate-700">Monthly Revenue</label>
+            <span id="simRevVal" class="font-bold text-slate-900">R145,000</span>
+          </div>
+          <input id="simRev" type="range" min="25000" max="450000" step="5000" value="145000" class="w-full cursor-pointer" oninput="updateSimulator()" />
+        </div>
+
+        <!-- Direct Costs / COGS Slider -->
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="simCogs" class="text-slate-700">Direct Costs / COGS &amp; Fees</label>
+            <span id="simCogsVal" class="font-bold text-slate-900">R72,500</span>
+          </div>
+          <input id="simCogs" type="range" min="5000" max="280000" step="2500" value="72500" class="w-full cursor-pointer" oninput="updateSimulator()" />
+        </div>
+
+        <!-- Operating Expenses Slider -->
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="simOpex" class="text-slate-700">Operating Expenses (Fixed + Var)</label>
+            <span id="simOpexVal" class="font-bold text-slate-900">R38,000</span>
+          </div>
+          <input id="simOpex" type="range" min="5000" max="180000" step="2000" value="38000" class="w-full cursor-pointer" oninput="updateSimulator()" />
+        </div>
+
+        <!-- Unpaid / Overdue Invoices Slider -->
+        <div>
+          <div class="flex justify-between text-xs sm:text-sm font-medium mb-1">
+            <label for="simAr" class="text-slate-700">Overdue Receivables (30+ Days)</label>
+            <span id="simArVal" class="font-bold text-amber-700">R14,000</span>
+          </div>
+          <input id="simAr" type="range" min="0" max="120000" step="2000" value="14000" class="w-full cursor-pointer" oninput="updateSimulator()" />
+        </div>
+
+        <!-- Automated Insight Box -->
+        <div id="simInsightBox" class="bg-[#122b26]/95 backdrop-blur-md text-slate-100 rounded-2xl p-4 text-xs space-y-1.5 border border-white/10">
+          <div class="text-[#f0b429] font-bold uppercase tracking-wider">Automated Model Diagnostic</div>
+          <p id="simInsightText" class="leading-relaxed">Gross margin is healthy at 50.0%. Trailing 12-month turnover projects to R1,740,000—threshold monitoring active.</p>
+        </div>
+      </div>
+
+      <!-- Right: Live KPIs, Chart & 5-Tab / Annual Report Explorer -->
+      <div class="lg:col-span-8 space-y-6">
+        <!-- 4 Live KPI Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="apple-glass-light rounded-2xl p-4">
+            <div class="text-xs text-slate-500 font-medium">Gross Profit</div>
+            <div id="kpiGrossProfit" class="text-lg sm:text-xl font-display font-extrabold text-slate-900 mt-1">R72,500</div>
+            <div id="kpiGrossMargin" class="text-xs font-semibold text-emerald-700 mt-0.5">50.0% Margin</div>
+          </div>
+          <div class="apple-glass-light rounded-2xl p-4">
+            <div class="text-xs text-slate-500 font-medium">Net Monthly Cashflow</div>
+            <div id="kpiNetCash" class="text-lg sm:text-xl font-display font-extrabold text-emerald-700 mt-1">R34,500</div>
+            <div id="kpiNetMargin" class="text-xs text-slate-500 mt-0.5">23.8% Net</div>
+          </div>
+          <div class="apple-glass-light rounded-2xl p-4">
+            <div class="text-xs text-slate-500 font-medium">Rolling 12M Turnover</div>
+            <div id="kpiRolling12" class="text-lg sm:text-xl font-display font-extrabold text-slate-900 mt-1">R1,695,000</div>
+            <div id="kpiThresholdNote" class="text-xs text-amber-700 font-medium mt-0.5">Above R1M VAT watch</div>
+          </div>
+          <div class="apple-glass-light rounded-2xl p-4">
+            <div class="text-xs text-slate-500 font-medium">Cash Locked in AR</div>
+            <div id="kpiArRatio" class="text-lg sm:text-xl font-display font-extrabold text-amber-700 mt-1">9.7%</div>
+            <div class="text-xs text-slate-500 mt-0.5">Of monthly revenue</div>
+          </div>
+        </div>
+
+        <!-- Chart Container -->
+        <div class="apple-glass-light rounded-3xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-slate-900 text-base">12-Month Revenue, Expenses &amp; Net Cashflow Trajectory</h3>
+              <p class="text-xs text-slate-500">Simulated trailing 12-month output from <code>Rolling_12M_Tracker</code></p>
+            </div>
+            <span class="text-xs font-medium text-[#122b26] bg-[#122b26]/10 px-3 py-1 rounded-xl self-start">Currency: ZAR (R)</span>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="cashflowChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Apple-Style Frosted Workbook Tabs vs Annual Report View Switcher -->
+        <div class="apple-glass-light rounded-3xl overflow-hidden">
+          <div class="bg-[#122b26]/90 backdrop-blur-xl px-4 py-3 border-b border-white/10">
+            <div class="flex flex-wrap gap-1.5 p-1 rounded-2xl apple-segmented-track-dark" role="tablist">
+              <button onclick="switchModelTab('tab1')" id="btn-tab1" class="model-tab-btn apple-tab-pill apple-tab-active-dark px-3 py-1.5 rounded-xl text-xs font-semibold">1. Raw_Transactions</button>
+              <button onclick="switchModelTab('tab2')" id="btn-tab2" class="model-tab-btn apple-tab-pill apple-tab-inactive-dark px-3 py-1.5 rounded-xl text-xs font-semibold">2. Category_Rules</button>
+              <button onclick="switchModelTab('tab3')" id="btn-tab3" class="model-tab-btn apple-tab-pill apple-tab-inactive-dark px-3 py-1.5 rounded-xl text-xs font-semibold">3. Product_Margin</button>
+              <button onclick="switchModelTab('tab4')" id="btn-tab4" class="model-tab-btn apple-tab-pill apple-tab-inactive-dark px-3 py-1.5 rounded-xl text-xs font-semibold">4. Rolling_12M_Tracker</button>
+              <button onclick="switchModelTab('annual')" id="btn-annual" class="model-tab-btn apple-tab-pill apple-tab-inactive-dark px-3 py-1.5 rounded-xl text-xs font-semibold text-[#f0b429]">Annual Compiled PDF (6–8p)</button>
+            </div>
+          </div>
+
+          <div id="modelTabContent" class="p-5 text-sm text-slate-700 bg-white/60">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2B. INTERACTIVE ECONOMICS & CUSTOM CALCULATOR SANDBOX -->
+  <section id="sandbox" class="py-16 sm:py-20 bg-[#0d1f1b] text-white border-y border-white/10 relative overflow-hidden">
+    <div class="pointer-events-none absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-[#f0b429]/10 blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">New Interactive Capabilities</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Economics &amp; Custom Calculator Sandbox</h2>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base">
+            We don’t just organize historical numbers—we build <strong class="text-white">applied economics models</strong> (pricing elasticity, break-even feasibility, inflation/rate sensitivity) and <strong class="text-white">bespoke interactive calculators</strong> you can use internally or embed directly on your website.
+          </p>
+        </div>
+
+        <!-- Apple-Style Frosted Sandbox Switcher -->
+        <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl apple-segmented-track-dark self-start">
+          <button onclick="switchSandbox('econ')" id="sb-btn-econ" class="sb-tab-btn apple-tab-pill apple-tab-active-dark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            Economics: Pricing &amp; Break-Even
+          </button>
+          <button onclick="switchSandbox('calc')" id="sb-btn-calc" class="sb-tab-btn apple-tab-pill apple-tab-inactive-dark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+            Custom Client Quote / Installment Calc
+          </button>
+        </div>
+      </div>
+
+      <!-- Sandbox Panel 1: Applied Economics Model -->
+      <div id="sandbox-econ" class="grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 apple-glass-dark rounded-3xl p-6 space-y-5 dark-slider">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <h3 class="font-bold text-base text-white">Price Elasticity &amp; Break-Even Lab</h3>
+            <span class="text-[11px] bg-[#f0b429]/20 text-[#f0b429] px-2.5 py-1 rounded-xl font-semibold">Economics Model</span>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="econPrice" class="text-slate-300">Unit Selling Price (ZAR)</label>
+              <span id="econPriceVal" class="font-bold text-white">R350</span>
+            </div>
+            <input id="econPrice" type="range" min="100" max="1500" step="25" value="350" class="w-full cursor-pointer" oninput="updateEconSandbox()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="econVarCost" class="text-slate-300">Variable Cost per Unit (ZAR)</label>
+              <span id="econVarCostVal" class="font-bold text-white">R160</span>
+            </div>
+            <input id="econVarCost" type="range" min="30" max="900" step="10" value="160" class="w-full cursor-pointer" oninput="updateEconSandbox()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="econFixed" class="text-slate-300">Monthly Fixed Overheads (ZAR)</label>
+              <span id="econFixedVal" class="font-bold text-white">R28,500</span>
+            </div>
+            <input id="econFixed" type="range" min="5000" max="120000" step="1500" value="28500" class="w-full cursor-pointer" oninput="updateEconSandbox()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="econElasticity" class="text-slate-300">Demand Sensitivity (Price Elasticity)</label>
+              <span id="econElasticityVal" class="font-bold text-[#f0b429]">-1.20 (Elastic)</span>
+            </div>
+            <input id="econElasticity" type="range" min="-2.5" max="-0.3" step="0.1" value="-1.2" class="w-full cursor-pointer" oninput="updateEconSandbox()" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 apple-glass-dark rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+              <span class="text-xs text-slate-300">Contribution Margin / Unit</span>
+              <div id="econContrib" class="text-2xl font-display font-extrabold text-emerald-300 mt-1">R190</div>
+              <span id="econContribPct" class="text-xs text-slate-400">54.3% per sale</span>
+            </div>
+            <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+              <span class="text-xs text-slate-300">Break-Even Volume</span>
+              <div id="econBeUnits" class="text-2xl font-display font-extrabold text-white mt-1">150 units</div>
+              <span id="econBeRev" class="text-xs text-[#f0b429]">R52,500 min revenue</span>
+            </div>
+            <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+              <span class="text-xs text-slate-300">+10% Price Hike Impact</span>
+              <div id="econSimDemand" class="text-2xl font-display font-extrabold text-[#f0b429] mt-1">-12.0% vol</div>
+              <span id="econSimNote" class="text-xs text-slate-300">Demand response</span>
+            </div>
+          </div>
+
+          <div class="bg-black/25 border border-white/10 rounded-2xl p-4 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">Economic Pricing Recommendation</div>
+            <p id="econAdvice" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+              At a unit price of R350 and variable cost of R160, you need 150 sales/month to cover R28,500 in fixed overheads. Because demand is elastic (-1.20), raising prices by 10% reduces unit volume by ~12%—focus on bundling or reducing variable cost instead of a straight price hike.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sandbox Panel 2: Custom Interactive Calculator Example -->
+      <div id="sandbox-calc" class="hidden grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 apple-glass-dark rounded-3xl p-6 space-y-5 dark-slider">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3">
+            <h3 class="font-bold text-base text-white">Bespoke Payment &amp; ROI Estimator</h3>
+            <span class="text-[11px] bg-emerald-400/20 text-emerald-200 px-2.5 py-1 rounded-xl font-semibold">Embeddable Tool</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Example of a custom calculator we can build for your sales team or embed on your website so customers calculate quotes or payment plans instantly:
+          </p>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="calcProjectVal" class="text-slate-300">Project / Order Value (ZAR)</label>
+              <span id="calcProjectValText" class="font-bold text-white">R24,000</span>
+            </div>
+            <input id="calcProjectVal" type="range" min="2000" max="150000" step="1000" value="24000" class="w-full cursor-pointer" oninput="updateCustomCalc()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="calcDepositPct" class="text-slate-300">Upfront Deposit %</label>
+              <span id="calcDepositPctText" class="font-bold text-[#f0b429]">40%</span>
+            </div>
+            <input id="calcDepositPct" type="range" min="10" max="80" step="5" value="40" class="w-full cursor-pointer" oninput="updateCustomCalc()" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm mb-1">
+              <label for="calcMonths" class="text-slate-300">Installment Term (Months)</label>
+              <span id="calcMonthsText" class="font-bold text-white">3 months</span>
+            </div>
+            <input id="calcMonths" type="range" min="1" max="12" step="1" value="3" class="w-full cursor-pointer" oninput="updateCustomCalc()" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 apple-glass-dark rounded-3xl p-6 sm:p-7 space-y-5">
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+              <span class="text-xs text-slate-300">Upfront Deposit Due</span>
+              <div id="calcDepositOut" class="text-2xl font-display font-extrabold text-[#f0b429] mt-1">R9,600</div>
+              <span class="text-xs text-slate-400">Secures booking</span>
+            </div>
+            <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+              <span class="text-xs text-slate-300">Remaining Balance</span>
+              <div id="calcBalanceOut" class="text-2xl font-display font-extrabold text-white mt-1">R14,400</div>
+              <span class="text-xs text-slate-400">Split across term</span>
+            </div>
+            <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+              <span class="text-xs text-slate-300">Monthly Installment</span>
+              <div id="calcMonthlyOut" class="text-2xl font-display font-extrabold text-emerald-300 mt-1">R4,800/mo</div>
+              <span class="text-xs text-slate-300">Auto-calculated</span>
+            </div>
+          </div>
+
+          <div class="bg-black/25 border border-white/10 rounded-2xl p-4 text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong class="text-white">Want a custom calculator like this?</strong> We build bespoke calculators for <em>solar/equipment ROI, catering/event quotes, delivery pricing, loan/lay-by schedules, commission splits, and tender costing</em>—delivered as a standalone web page, website widget, or locked Excel/Google Sheets tool.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES CATALOG & INSTANT QUOTE ESTIMATOR -->
+  <section id="services" class="py-16 sm:py-20 bg-[#F4F7F6] border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#122b26] bg-[#f0b429]/25 px-2.5 py-1 rounded-lg">Transparent ZAR Pricing</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">Complete Studio Services &amp; Retainers</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Filter by capability below—from spreadsheet cleanups and custom Excel models to applied economics studies, bespoke calculators, full business websites, and monthly/annual reports.
+          </p>
+        </div>
+
+        <!-- Apple-Style Frosted Category Filter Tabs -->
+        <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl apple-segmented-track self-start">
+          <button onclick="filterServices('all')" id="srv-tab-all" class="srv-filter-btn apple-tab-pill apple-tab-active-light px-3.5 py-2 rounded-xl text-xs font-semibold">
+            All Services (9)
+          </button>
+          <button onclick="filterServices('data')" id="srv-tab-data" class="srv-filter-btn apple-tab-pill apple-tab-inactive-light px-3.5 py-2 rounded-xl text-xs font-semibold">
+            Excel &amp; Data Ops
+          </button>
+          <button onclick="filterServices('econ')" id="srv-tab-econ" class="srv-filter-btn apple-tab-pill apple-tab-inactive-light px-3.5 py-2 rounded-xl text-xs font-semibold">
+            Economics &amp; Calculators
+          </button>
+          <button onclick="filterServices('web')" id="srv-tab-web" class="srv-filter-btn apple-tab-pill apple-tab-inactive-light px-3.5 py-2 rounded-xl text-xs font-semibold">
+            Websites &amp; Retainers
+          </button>
+        </div>
+      </div>
+
+      <!-- 9 Core Service Cards -->
+      <div id="serviceCardsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        <!-- Card 1 -->
+        <div data-cat="data" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#122b26] bg-[#122b26]/10 px-2.5 py-1 rounded-xl">Once-Off • 24–48 hrs</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R450 – R750</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">1. Spreadsheet Rescue &amp; Data Cleanup</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Fix broken formulas (<code>XLOOKUP</code>, <code>INDEX/MATCH</code>, <code>SUMIFS</code>), strip duplicate entries, standardize messy bank/POS CSV exports, and lock in clean data validation.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('cleanup')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select in Quote Builder
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div data-cat="data" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#122b26] bg-[#122b26]/10 px-2.5 py-1 rounded-xl">Once-Off • 3–5 days</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R1,200 – R2,500</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">2. Custom Analytical Model</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Tailored Excel or Google Sheets workbook with automated KPIs, PivotTables, unit margin/pricing calculators, cashflow runway projections, and executive charts.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('model')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select in Quote Builder
+          </button>
+        </div>
+
+        <!-- Card 3: Economics & Market Intelligence -->
+        <div data-cat="econ" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-[#f0b429]/25 px-2.5 py-1 rounded-xl">Economics • 3–6 days</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R1,500 – R3,200</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">3. Economics &amp; Market Feasibility Model</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Applied economic modeling for SA businesses: pricing elasticity &amp; demand sensitivity, cost-benefit &amp; break-even feasibility, inflation/interest-rate stress tests, and sector benchmarking.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('economics')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select Economics Model
+          </button>
+        </div>
+
+        <!-- Card 4: Custom Interactive Calculators -->
+        <div data-cat="econ" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-[#f0b429]/25 px-2.5 py-1 rounded-xl">Custom Tool • 2–5 days</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R1,200 – R2,800</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">4. Custom Interactive Calculators</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Bespoke interactive calculators built in Excel, Google Sheets, or web embeddable HTML/JS—for client quotes, installment plans, ROI, tender pricing, commission splits, or stock reorder points.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('calculator')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select Custom Calculator
+          </button>
+        </div>
+
+        <!-- Card 5: Business Website & Client Portal Design -->
+        <div data-cat="web" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-900 bg-emerald-500/15 px-2.5 py-1 rounded-xl">Web Build • 5–10 days</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R2,200 – R4,800</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">5. Business Website &amp; Interactive Portal</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Modern, mobile-first business websites with clean service menus, WhatsApp/email lead capture, and embedded interactive quote or ROI calculators tailored to your brand.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('website')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select Website Build
+          </button>
+        </div>
+
+        <!-- Card 6: Monthly Ops Retainer (Popular) -->
+        <div data-cat="web" class="service-card bg-[#122b26]/95 backdrop-blur-xl text-white rounded-3xl border-2 border-[#f0b429] p-6 shadow-xl flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#122b26] bg-[#f0b429] px-2.5 py-1 rounded-xl">Most Popular • Monthly</span>
+              <span class="font-display font-extrabold text-lg text-[#f0b429]">R950 – R1,800/mo</span>
+            </div>
+            <h3 class="text-lg font-bold text-white">6. Monthly Data Keeping &amp; Ops Report</h3>
+            <p class="text-sm text-slate-200 mt-2 leading-relaxed">
+              Weekly/monthly raw file intake, automated workbook refresh, rolling 12-month turnover tracker, and a crisp 1-page PDF + Excel summary delivered by the 5th.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('retainer_ops')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-[#f0b429] hover:bg-amber-300 text-[#122b26] text-xs font-bold transition">
+            Select Monthly Retainer
+          </button>
+        </div>
+
+        <!-- Card 7: Full BI & Economics Partner -->
+        <div data-cat="web" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-[#f0b429]/25 px-2.5 py-1 rounded-xl">Full Partner • Monthly</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R2,200 – R3,500/mo</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">7. Full BI &amp; Decision Partner Retainer</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Everything in Tier 6 plus SKU/service profitability breakdown, overdue invoice aging tracker, website/calculator updates, year-end compilation included, and a 20-min review call.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('retainer_bi')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select Full Partner Plan
+          </button>
+        </div>
+
+        <!-- Card 8: Visual Dashboard / Forecasting Add-On -->
+        <div data-cat="data" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-800 bg-indigo-500/10 px-2.5 py-1 rounded-xl">Add-On • 2–4 days</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">+R500 – R2,000</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">8. Power BI / R / Python Analytics Add-On</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Interactive Power BI visual scorecard or R/Python statistical trend, seasonality, and demand/cashflow forecast layered onto your business dataset.
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('bi')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Add to Quote Builder
+          </button>
+        </div>
+
+        <!-- Card 9: Annual Compiled Report -->
+        <div data-cat="data" class="service-card apple-glass-light rounded-3xl p-6 flex flex-col justify-between hover:border-[#122b26]/35 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-900 bg-[#f0b429]/25 px-2.5 py-1 rounded-xl">Year-End • 5–10 days</span>
+              <span class="font-display font-extrabold text-lg text-slate-900">R2,500 – R5,500</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">9. Annual Data Compilation &amp; Year-End Pack</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Master 12-month reconciled workbook + 6-to-8 page <strong>Annual Performance Report (PDF)</strong> + accountant-ready schedules (R1,200–R2,000 add-on for retainer clients).
+            </p>
+          </div>
+          <button onclick="selectQuotePreset('annual')" class="mt-5 w-full py-2.5 px-4 rounded-xl border border-slate-300/90 bg-white/70 hover:bg-[#122b26] hover:text-white hover:border-[#122b26] text-xs font-semibold transition">
+            Select Annual Compilation
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE QUOTE BUILDER & MESSAGE GENERATOR -->
+      <div id="quote-builder" class="apple-glass-light rounded-3xl shadow-xl overflow-hidden">
+        <div class="bg-[#122b26] text-white px-6 py-5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">Instant Package Calculator</span>
+            <h3 class="text-xl font-bold mt-0.5">Build Your Custom Studio Quote</h3>
+          </div>
+          <span class="text-xs text-slate-300">Clear terms • No hidden subscriptions</span>
+        </div>
+
+        <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 bg-white/70">
+          <!-- Left: Selection Inputs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div>
+              <label for="baseServiceSelect" class="block text-sm font-bold text-slate-900 mb-2">1. Choose Primary Service</label>
+              <select id="baseServiceSelect" onchange="calculateQuote()" class="w-full rounded-2xl border border-slate-300/90 bg-white/90 px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#122b26]">
+                <option value="cleanup" data-min="450" data-max="750" data-type="once">1. Spreadsheet Rescue &amp; Data Cleanup (R450 – R750 once-off)</option>
+                <option value="model" data-min="1200" data-max="2500" data-type="once" selected>2. Custom Analytical Model — Excel / Sheets (R1,200 – R2,500 once-off)</option>
+                <option value="economics" data-min="1500" data-max="3200" data-type="once">3. Economics &amp; Market Feasibility Model (R1,500 – R3,200 once-off)</option>
+                <option value="calculator" data-min="1200" data-max="2800" data-type="once">4. Custom Interactive Calculator — Web or Sheet (R1,200 – R2,800 once-off)</option>
+                <option value="website" data-min="2200" data-max="4800" data-type="once">5. Business Website &amp; Interactive Client Portal (R2,200 – R4,800 once-off)</option>
+                <option value="retainer_ops" data-min="950" data-max="1800" data-type="monthly">6. Monthly Data Keeping &amp; Ops Report (R950 – R1,800 / month)</option>
+                <option value="retainer_bi" data-min="2200" data-max="3500" data-type="monthly">7. Full BI &amp; Decision Partner Retainer (R2,200 – R3,500 / month)</option>
+                <option value="annual" data-min="2500" data-max="5500" data-type="once">8. Standalone Annual Data Compilation &amp; Year-End Pack (R2,500 – R5,500 once-off)</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-sm font-bold text-slate-900 mb-2.5">2. Optional Multi-Tool, Calculator &amp; Web Add-Ons</span>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-white cursor-pointer transition">
+                  <input type="checkbox" class="quote-addon mt-1 rounded text-[#122b26]" data-name="Embedded Custom Quote / ROI Calculator" data-min="650" data-max="1500" onchange="calculateQuote()" />
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Embedded Custom Calculator</div>
+                    <div class="text-slate-500 mt-0.5">+R650 – R1,500 (Web or Sheet tool)</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-white cursor-pointer transition">
+                  <input type="checkbox" class="quote-addon mt-1 rounded text-[#122b26]" data-name="Power BI Visual Dashboard Snapshot" data-min="500" data-max="1200" onchange="calculateQuote()" />
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Power BI Visual Snapshot</div>
+                    <div class="text-slate-500 mt-0.5">+R500 – R1,200 (Interactive charts)</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-white cursor-pointer transition">
+                  <input type="checkbox" class="quote-addon mt-1 rounded text-[#122b26]" data-name="Economics Pricing / Break-Even Study" data-min="750" data-max="1600" onchange="calculateQuote()" />
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Economics Pricing &amp; Break-Even</div>
+                    <div class="text-slate-500 mt-0.5">+R750 – R1,600 (Elasticity &amp; sensitivity)</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200/90 bg-white/80 hover:bg-white cursor-pointer transition">
+                  <input type="checkbox" class="quote-addon mt-1 rounded text-[#122b26]" data-name="Annual Compiled Report (6–8 Page PDF Pack)" data-min="1200" data-max="2000" onchange="calculateQuote()" />
+                  <div class="text-xs">
+                    <div class="font-bold text-slate-900">Annual Compiled Report Add-On</div>
+                    <div class="text-slate-500 mt-0.5">+R1,200 – R2,000 (Year-end PDF pack)</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientBizName" class="block text-xs font-bold text-slate-700 uppercase mb-1">Your Business Name (Optional)</label>
+                <input id="clientBizName" type="text" placeholder="e.g., Tshwane Roasters (Pty) Ltd" oninput="calculateQuote()" class="w-full rounded-2xl border border-slate-300/90 bg-white/90 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#122b26]" />
+              </div>
+              <div>
+                <label for="clientDataSource" class="block text-xs font-bold text-slate-700 uppercase mb-1">Primary Need / Data Source</label>
+                <select id="clientDataSource" onchange="calculateQuote()" class="w-full rounded-2xl border border-slate-300/90 bg-white/90 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#122b26]">
+                  <option value="Bank CSVs & Excel sheets">Bank CSVs &amp; Excel sheets</option>
+                  <option value="Yoco / POS & Stock exports">Yoco / POS &amp; Stock exports</option>
+                  <option value="Pricing / Economics feasibility study">Pricing / Economics feasibility study</option>
+                  <option value="New Website + Interactive Calculator">New Website + Interactive Calculator</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Estimate Summary & One-Click Copy Inquiry -->
+          <div class="lg:col-span-5 bg-[#122b26] text-white rounded-3xl p-6 flex flex-col justify-between space-y-5 border border-white/15 shadow-xl">
+            <div>
+              <!-- Brand Lockup Header inside Proposal/Quote Summary -->
+              <div class="flex items-center gap-3 pb-4 mb-4 border-b border-white/15">
+                <span class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#122b26] ring-1 ring-white/25">
+                  <svg viewBox="0 0 64 64" class="h-full w-full" role="img" aria-label="Kulani Ops & Admin Studio quote mark">
+                    <rect x="0" y="0" width="64" height="64" rx="14" fill="#122b26" />
+                    <path d="M16 14h6.5v17.2L37.8 14h7.8L30.2 30.6 46.5 50h-8.1L25.6 34.4 22.5 37.7V50H16V14z" fill="#ffffff" />
+                    <rect x="37" y="7" width="20" height="20" rx="4.5" fill="#f0b429" stroke="#122b26" stroke-width="2.5" />
+                    <path d="M42.2 17.3l3.1 3.2 6.5-6.8" fill="none" stroke="#122b26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <div class="flex flex-col">
+                  <span class="font-display font-bold text-sm text-white leading-tight">Kulani Ops &amp; Admin Studio</span>
+                  <span class="mt-1 h-[3px] w-16 rounded-full bg-[#f0b429]"></span>
+                  <span class="text-[11px] text-[#f0b429] font-medium mt-1">Proposal &amp; Scope Summary</span>
+                </div>
+              </div>
+
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Estimated Investment</span>
+              <div id="quoteTotalRange" class="text-3xl sm:text-4xl font-display font-extrabold text-white mt-1">R1,200 – R2,500</div>
+              <div id="quoteBillingTerms" class="text-xs text-[#f0b429] font-medium mt-1.5">
+                Terms: 50% deposit upfront • 50% upon delivery (1–2 revisions included)
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-white/15">
+                <div class="text-xs font-semibold text-slate-300 uppercase mb-2">Ready-to-Send Inquiry Brief</div>
+                <textarea id="quoteMessageOutput" rows="6" readonly class="w-full rounded-2xl bg-black/30 border border-white/15 p-3 text-xs text-slate-100 leading-relaxed focus:outline-none"></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <a id="whatsappQuoteLink" href="https://wa.me/27762765671" target="_blank" rel="noopener noreferrer" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-[#081411] font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg">
+                <span>Send via WhatsApp</span>
+              </a>
+              <a id="mailtoQuoteLink" href="mailto:kulani0762765671@gmail.com?subject=Kulani%20Ops%20%26%20Admin%20Studio%20Inquiry" class="flex-1 bg-[#f0b429] hover:bg-amber-300 text-[#122b26] font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition text-center">
+                Send via Email
+              </a>
+              <button onclick="copyQuoteMessage()" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold py-3 px-3.5 rounded-xl text-xs sm:text-sm transition flex items-center justify-center">
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3B. BOOK A CONSULTATION / CLIENT ENQUIRY & CALLBACK PLATFORM -->
+  <section id="booking" class="py-16 sm:py-20 bg-[#0d1f1b] text-white border-b border-white/10 relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-emerald-500/12 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-24 left-10 w-96 h-96 rounded-full bg-[#f0b429]/12 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="max-w-3xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">Direct Booking &amp; Callback Desk</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Book a Discovery Call or Leave Your Details</h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base">
+          Choose your consultation type, pick a preferred date and time slot, and leave your contact details below. Submitting generates an instant, formatted booking notification ready to send directly to <strong class="text-white">Kulani on WhatsApp (076 276 5671)</strong> or <strong class="text-white">Email (kulani0762765671@gmail.com)</strong>.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Booking & Contact Form -->
+        <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="lg:col-span-7 apple-glass-dark rounded-3xl p-6 sm:p-8 space-y-5">
+          <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
+            <h3 class="font-bold text-lg text-white">1. Your Session &amp; Contact Details</h3>
+            <span class="text-[11px] bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 px-2.5 py-1 rounded-xl font-medium">Instant WhatsApp &amp; Email Dispatch</span>
+          </div>
+
+          <!-- Apple-Style Frosted Consultation Mode Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Consultation / Enquiry Type</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-1.5 rounded-2xl apple-segmented-track-dark">
+              <button type="button" onclick="setBookingType('20-Min Free Discovery Call')" id="btype-call" class="btype-btn apple-tab-pill apple-tab-active-dark py-2.5 px-3 rounded-xl text-xs font-semibold text-center">
+                20-Min Discovery Call
+              </button>
+              <button type="button" onclick="setBookingType('Project Quote & Scope Review')" id="btype-quote" class="btype-btn apple-tab-pill apple-tab-inactive-dark py-2.5 px-3 rounded-xl text-xs font-semibold text-center">
+                Project Quote &amp; Scope
+              </button>
+              <button type="button" onclick="setBookingType('Callback / Leave Details')" id="btype-callback" class="btype-btn apple-tab-pill apple-tab-inactive-dark py-2.5 px-3 rounded-xl text-xs font-semibold text-center">
+                Request a Callback
+              </button>
+            </div>
+            <input type="hidden" id="bookingTypeInput" value="20-Min Free Discovery Call" />
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bkName" class="block text-xs font-semibold text-slate-200 mb-1.5">Your Full Name *</label>
+              <input id="bkName" type="text" required placeholder="e.g., Thabo Mokoena" oninput="syncBookingPreview()" class="w-full rounded-2xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#f0b429]" />
+            </div>
+            <div>
+              <label for="bkBusiness" class="block text-xs font-semibold text-slate-200 mb-1.5">Business / Brand Name</label>
+              <input id="bkBusiness" type="text" placeholder="e.g., Mokoena Logistics (Pty) Ltd" oninput="syncBookingPreview()" class="w-full rounded-2xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#f0b429]" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="bkPhone" class="block text-xs font-semibold text-slate-200 mb-1.5">Your WhatsApp / Phone Number *</label>
+              <input id="bkPhone" type="tel" required placeholder="e.g., 082 555 1234" oninput="syncBookingPreview()" class="w-full rounded-2xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#f0b429]" />
+            </div>
+            <div>
+              <label for="bkEmail" class="block text-xs font-semibold text-slate-200 mb-1.5">Your Email Address</label>
+              <input id="bkEmail" type="email" placeholder="e.g., thabo@company.co.za" oninput="syncBookingPreview()" class="w-full rounded-2xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#f0b429]" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label for="bkService" class="block text-xs font-semibold text-slate-200 mb-1.5">Service Needed</label>
+              <select id="bkService" onchange="syncBookingPreview()" class="w-full rounded-2xl bg-[#122b26] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#f0b429]">
+                <option value="Custom Excel / Sheets Model">Custom Excel / Sheets Model</option>
+                <option value="Monthly Data & Ops Retainer">Monthly Data &amp; Ops Retainer</option>
+                <option value="Annual Compiled Report (6–8p)">Annual Compiled Report (6–8p)</option>
+                <option value="Economics & Pricing Feasibility">Economics &amp; Pricing Feasibility</option>
+                <option value="Custom Interactive Calculator">Custom Interactive Calculator</option>
+                <option value="Business Website & Portal">Business Website &amp; Portal</option>
+                <option value="Spreadsheet Cleanup & Audit">Spreadsheet Cleanup &amp; Audit</option>
+              </select>
+            </div>
+            <div>
+              <label for="bkDate" class="block text-xs font-semibold text-slate-200 mb-1.5">Preferred Date</label>
+              <input id="bkDate" type="date" onchange="syncBookingPreview()" class="w-full rounded-2xl bg-black/30 border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#f0b429]" />
+            </div>
+            <div>
+              <label for="bkTime" class="block text-xs font-semibold text-slate-200 mb-1.5">Preferred Time (SAST)</label>
+              <select id="bkTime" onchange="syncBookingPreview()" class="w-full rounded-2xl bg-[#122b26] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#f0b429]">
+                <option value="Morning (09:00 – 11:30)">Morning (09:00 – 11:30)</option>
+                <option value="Midday (12:00 – 14:30)">Midday (12:00 – 14:30)</option>
+                <option value="Afternoon (15:00 – 17:30)">Afternoon (15:00 – 17:30)</option>
+                <option value="Evening / After-Hours (18:00 – 20:00)">Evening (18:00 – 20:00)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="bkNotes" class="block text-xs font-semibold text-slate-200 mb-1.5">Project Brief / What Would You Like Help With?</label>
+            <textarea id="bkNotes" rows="3" placeholder="Tell Kulani briefly about your spreadsheets, monthly reporting, pricing/economics model, custom calculator, or website goals..." oninput="syncBookingPreview()" class="w-full rounded-2xl bg-black/30 border border-white/15 px-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#f0b429]"></textarea>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="submit" data-channel="whatsapp" onclick="setDispatchChannel('whatsapp')" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-[#081411] font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition shadow-lg flex items-center justify-center gap-2">
+              <span>Book &amp; Notify on WhatsApp (076 276 5671)</span>
+            </button>
+            <button type="submit" data-channel="email" onclick="setDispatchChannel('email')" class="flex-1 bg-[#f0b429] hover:bg-amber-300 text-[#122b26] font-extrabold py-3.5 px-5 rounded-2xl text-xs sm:text-sm transition shadow-lg flex items-center justify-center gap-2">
+              <span>Book &amp; Send via Email</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Direct Contact Channels, Live Notification Preview & Saved Requests -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Direct Instant Contact Card -->
+          <div class="apple-glass-dark rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/15 pb-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-[#f0b429] font-bold">Direct Founder Desk</span>
+                <h3 class="text-base font-bold text-white">Reach Kulani Directly</h3>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-xs text-emerald-300 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Active
+              </span>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm">
+              <div class="flex items-center justify-between bg-black/25 border border-white/10 rounded-2xl p-3.5">
+                <div>
+                  <div class="text-slate-400 text-xs">WhatsApp &amp; Direct Call</div>
+                  <div class="font-display font-bold text-white text-base mt-0.5">076 276 5671</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="copyTextValue('0762765671', 'WhatsApp number copied!')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">Copy</button>
+                  <a href="https://wa.me/27762765671?text=Hi%20Kulani%2C%20I%20visited%20Kulani%20Ops%20%26%20Admin%20Studio%20and%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#081411] text-xs font-bold transition">Chat</a>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between bg-black/25 border border-white/10 rounded-2xl p-3.5 gap-2">
+                <div class="min-w-0">
+                  <div class="text-slate-400 text-xs">Direct Studio Email</div>
+                  <div class="font-display font-bold text-white text-sm sm:text-base mt-0.5 truncate">kulani0762765671@gmail.com</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" onclick="copyTextValue('kulani0762765671@gmail.com', 'Email address copied!')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition">Copy</button>
+                  <a href="mailto:kulani0762765671@gmail.com?subject=Enquiry%20%E2%80%94%20Kulani%20Ops%20%26%20Admin%20Studio" class="px-3 py-1.5 rounded-xl bg-[#f0b429] hover:bg-amber-300 text-[#122b26] text-xs font-bold transition">Email</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Booking Notification Packet Preview -->
+          <div class="apple-glass-dark rounded-3xl p-6 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">Live Booking Notification Preview</span>
+              <button type="button" onclick="copyBookingPacket()" class="text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-xl font-medium transition">Copy Details</button>
+            </div>
+            <textarea id="bookingPreviewBox" rows="7" readonly class="w-full rounded-2xl bg-black/35 border border-white/15 p-3.5 text-xs text-slate-200 leading-relaxed focus:outline-none"></textarea>
+            <div id="bookingConfirmationBanner" class="hidden rounded-2xl bg-emerald-500/20 border border-emerald-400/40 p-3 text-xs text-emerald-200">
+              Booking details logged and opened in your selected notification channel. You can also click Copy Details above anytime.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MULTI-SOFTWARE, ECONOMICS & WEB STACK -->
+  <section id="stack" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 items-start">
+      <!-- Left: Multi-Tool Engine -->
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#122b26] bg-[#f0b429]/25 px-2.5 py-1 rounded-lg">Analytical &amp; Web Stack</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Built on the Right Tool for Every Project</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Whether you need an automated financial workbook, an econometric demand study, an interactive web calculator, or a fast client-facing website, we combine proven tools with zero bloated software fees.
+        </p>
+
+        <div class="space-y-3">
+          <div class="apple-glass-light rounded-2xl p-4 flex items-start gap-3.5">
+            <span class="px-2.5 py-1 rounded-xl bg-[#122b26] text-[#f0b429] font-bold text-xs shrink-0">Excel &amp; Sheets</span>
+            <div class="text-xs sm:text-sm">
+              <strong class="text-slate-900">Microsoft Excel &amp; Google Sheets:</strong> Power Query, <code>XLOOKUP</code>, PivotTables, and live cloud trackers for margin models, budgets, and daily ops.
+            </div>
+          </div>
+          <div class="apple-glass-light rounded-2xl p-4 flex items-start gap-3.5">
+            <span class="px-2.5 py-1 rounded-xl bg-[#f0b429]/25 text-[#122b26] font-bold text-xs shrink-0">Economics</span>
+            <div class="text-xs sm:text-sm">
+              <strong class="text-slate-900">Applied Economics &amp; R / Python:</strong> Pricing elasticity, break-even feasibility, macro/inflation sensitivity, and statistical forecasting.
+            </div>
+          </div>
+          <div class="apple-glass-light rounded-2xl p-4 flex items-start gap-3.5">
+            <span class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-900 font-bold text-xs shrink-0">Power BI</span>
+            <div class="text-xs sm:text-sm">
+              <strong class="text-slate-900">Microsoft Power BI:</strong> Interactive visual scorecards and drill-down charts comparing branches, products, and multi-month trends.
+            </div>
+          </div>
+          <div class="apple-glass-light rounded-2xl p-4 flex items-start gap-3.5">
+            <span class="px-2.5 py-1 rounded-xl bg-indigo-500/15 text-indigo-900 font-bold text-xs shrink-0">Web &amp; Calc</span>
+            <div class="text-xs sm:text-sm">
+              <strong class="text-slate-900">HTML5, Tailwind &amp; Interactive JavaScript:</strong> Fast, responsive business websites and bespoke interactive quote, ROI, or installment calculators.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 4 Flagship Deliverables -->
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-[#f0b429]/25 px-2.5 py-1 rounded-lg">Decision &amp; Growth Assets</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">4 High-Impact Builds Businesses Buy</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Every model, calculator, and website is engineered around measurable business decisions and faster customer conversions.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="apple-glass-light rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-xl bg-[#122b26] text-[#f0b429] font-bold flex items-center justify-center text-sm mb-3">01</div>
+            <h3 class="font-bold text-slate-900 text-base">Unit Economics &amp; Pricing Model</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Combines unit cost accounting with price elasticity so you price products/services profitably without killing customer demand.
+            </p>
+          </div>
+
+          <div class="apple-glass-light rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-xl bg-[#122b26] text-[#f0b429] font-bold flex items-center justify-center text-sm mb-3">02</div>
+            <h3 class="font-bold text-slate-900 text-base">Rolling 12M Turnover &amp; Cash Runway</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Tracks inflows, fixed vs. variable burn, and trailing 12-month revenue so you spot cash crunches 60 days early and monitor statutory thresholds.
+            </p>
+          </div>
+
+          <div class="apple-glass-light rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-xl bg-[#f0b429] text-[#122b26] font-bold flex items-center justify-center text-sm mb-3">03</div>
+            <h3 class="font-bold text-slate-900 text-base">Custom Interactive Calculators</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Tailored calculators for instant client quotes, solar/equipment ROI, installment schedules, tender costing, or inventory reorder alerts.
+            </p>
+          </div>
+
+          <div class="apple-glass-light rounded-2xl p-5">
+            <div class="w-8 h-8 rounded-xl bg-[#f0b429] text-[#122b26] font-bold flex items-center justify-center text-sm mb-3">04</div>
+            <h3 class="font-bold text-slate-900 text-base">Business Website &amp; Quote Portal</h3>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Clean, mobile-ready websites featuring your service catalog, embedded interactive calculators, and direct WhatsApp/email inquiry capture.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. HOW WE WORK & GOVERNANCE STANDARDS -->
+  <section id="process" class="py-16 sm:py-20 bg-[#0d1f1b] text-white border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">Repeatable Execution</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">How We Work &amp; Protect Your Numbers</h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base">
+          Structured onboarding, strict separation between raw exports and calculated models, and clear operational reporting standards.
+        </p>
+      </div>
+
+      <!-- 4-Step Process -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="apple-glass-dark rounded-2xl p-5">
+          <span class="text-xs font-bold text-[#f0b429]">STEP 01</span>
+          <h3 class="font-bold text-lg mt-1">Discovery &amp; Scope Lock</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            We pinpoint your #1 bottleneck (messy sheets, pricing/economics questions, custom calculator, or website) and lock fixed pricing and turnaround.
+          </p>
+        </div>
+        <div class="apple-glass-dark rounded-2xl p-5">
+          <span class="text-xs font-bold text-[#f0b429]">STEP 02</span>
+          <h3 class="font-bold text-lg mt-1">Private Data &amp; Asset Intake</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            You upload bank CSVs, POS exports, pricing inputs, or brand assets into your dedicated private folder (<code>KulaniOps_Clients / YourBusiness</code>).
+          </p>
+        </div>
+        <div class="apple-glass-dark rounded-2xl p-5">
+          <span class="text-xs font-bold text-emerald-300">STEP 03</span>
+          <h3 class="font-bold text-lg mt-1">Build, Test &amp; Reconcile</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            We build and stress-test every formula, economic assumption, calculator edge case, or responsive webpage layout before final handover.
+          </p>
+        </div>
+        <div class="apple-glass-dark rounded-2xl p-5">
+          <span class="text-xs font-bold text-emerald-300">STEP 04</span>
+          <h3 class="font-bold text-lg mt-1">Launch &amp; Monthly Reporting</h3>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Receive your versioned workbook, live website/calculator, 1-page monthly PDF summary (by the 5th), or 6–8 page annual compiled report.
+          </p>
+        </div>
+      </div>
+
+      <!-- Governance & Scope Compliance Notice -->
+      <div class="apple-glass-dark rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#f0b429]">Professional Scope &amp; Data Hygiene Standard</div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            <strong>Management &amp; Operational Reporting Scope:</strong> Kulani Ops &amp; Admin Studio provides operational data organization, custom analytical &amp; economic modeling, interactive calculators, business websites, and management reporting. Our financial deliverables prepare clean schedules for your registered accountant or tax practitioner (distinct from statutory Companies Act auditing or formal SARS tax filing).
+          </p>
+        </div>
+        <button onclick="openPlaybookModal()" class="shrink-0 bg-[#f0b429]/20 hover:bg-[#f0b429]/30 text-[#f0b429] border border-[#f0b429]/50 font-semibold text-xs px-4 py-3 rounded-2xl transition">
+          View Founder Outreach &amp; Ops Playbook
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#081411] text-slate-400 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <!-- Official Lockup in Footer -->
+      <div class="flex items-center gap-3">
+        <span class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#122b26] ring-1 ring-white/20">
+          <svg viewBox="0 0 64 64" class="h-full w-full" role="img" aria-label="Kulani Ops & Admin Studio footer mark">
+            <rect x="0" y="0" width="64" height="64" rx="14" fill="#122b26" />
+            <path d="M16 14h6.5v17.2L37.8 14h7.8L30.2 30.6 46.5 50h-8.1L25.6 34.4 22.5 37.7V50H16V14z" fill="#ffffff" />
+            <rect x="37" y="7" width="20" height="20" rx="4.5" fill="#f0b429" stroke="#122b26" stroke-width="2.5" />
+            <path d="M42.2 17.3l3.1 3.2 6.5-6.8" fill="none" stroke="#122b26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-display text-white font-bold text-sm leading-tight">Kulani Ops &amp; Admin Studio</span>
+          <span class="mt-1 h-[3px] w-16 rounded-full bg-[#f0b429]"></span>
+          <span class="text-slate-400 mt-1">WhatsApp: 076 276 5671 • kulani0762765671@gmail.com • South Africa</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#simulator" class="hover:text-[#f0b429] transition">Live Workbook</a>
+        <a href="#sandbox" class="hover:text-[#f0b429] transition">Econ &amp; Calc Sandbox</a>
+        <a href="#services" class="hover:text-[#f0b429] transition">Services</a>
+        <a href="#booking" class="hover:text-[#f0b429] transition text-[#f0b429] font-semibold">Book / Enquire</a>
+        <button onclick="openPlaybookModal()" class="text-slate-300 hover:text-amber-300 transition font-medium">Founder Playbook</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick-Contact Pill (WhatsApp & Email) -->
+  <div class="fixed bottom-5 left-5 z-40 flex items-center gap-2 p-1.5 rounded-2xl apple-glass-dark">
+    <a href="https://wa.me/27762765671?text=Hi%20Kulani%2C%20I%27d%20like%20to%20enquire%20about%20Kulani%20Ops%20%26%20Admin%20Studio." target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-[#081411] font-bold text-xs px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-[#081411]"></span>
+      <span>WhatsApp Kulani</span>
+    </a>
+    <a href="#booking" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs px-3 py-2 rounded-xl transition">
+      Book Call
+    </a>
+  </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="#simulator" class="hover:text-[#f0b429] transition">Live Workbook</a>
+        <a href="#sandbox" class="hover:text-[#f0b429] transition">Econ &amp; Calc Sandbox</a>
+        <a href="#services" class="hover:text-[#f0b429] transition">Services</a>
+        <a href="#quote-builder" class="hover:text-[#f0b429] transition">Quote Calculator</a>
+        <button onclick="openPlaybookModal()" class="text-[#f0b429] hover:text-amber-300 transition font-medium">Founder Playbook</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FOUNDER INTERNAL PLAYBOOK MODAL (Outreach Scripts, Onboarding Checklist & Execution Roadmap) -->
+  <div id="playbookModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white/95 backdrop-blur-xl rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-white/40">
+      <!-- Modal Header with Brand Lockup -->
+      <div class="bg-[#122b26] text-white px-6 py-4 flex items-center justify-between border-b border-white/15">
+        <div class="flex items-center gap-3">
+          <span class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#122b26] ring-1 ring-white/25">
+            <svg viewBox="0 0 64 64" class="h-full w-full" role="img" aria-label="Kulani Ops & Admin Studio playbook mark">
+              <rect x="0" y="0" width="64" height="64" rx="14" fill="#122b26" />
+              <path d="M16 14h6.5v17.2L37.8 14h7.8L30.2 30.6 46.5 50h-8.1L25.6 34.4 22.5 37.7V50H16V14z" fill="#ffffff" />
+              <rect x="37" y="7" width="20" height="20" rx="4.5" fill="#f0b429" stroke="#122b26" stroke-width="2.5" />
+              <path d="M42.2 17.3l3.1 3.2 6.5-6.8" fill="none" stroke="#122b26" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <div>
+            <div class="flex flex-col">
+              <span class="font-display font-bold text-sm text-white leading-tight">Kulani Ops &amp; Admin Studio</span>
+              <span class="mt-0.5 h-[2.5px] w-14 rounded-full bg-[#f0b429]"></span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold mt-1">Outreach Scripts, Onboarding &amp; Execution Roadmap</h3>
+          </div>
+        </div>
+        <button onclick="closePlaybookModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
+        <!-- Outreach Scripts -->
+        <div>
+          <h4 class="font-bold text-slate-900 text-base mb-3">1. Copy-Paste Outreach &amp; Upsell Scripts</h4>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-[#122b26] uppercase">Cold DM — Data &amp; Excel Models</span>
+                <button onclick="copyScript('scriptCold')" class="text-xs font-semibold text-slate-900 bg-white border border-slate-300 px-2.5 py-1 rounded-xl hover:bg-slate-100">Copy</button>
+              </div>
+              <p id="scriptCold" class="text-xs text-slate-600 leading-relaxed">Hi [Name], I’m Kulani from Kulani Ops &amp; Admin Studio. I’ve been following [Business Name] and really like how you run [product/service]. I help business owners turn raw sales, expense, and stock data into clean Excel decision models—and handle ongoing monthly data updates and 1-page performance reports so you don’t have to spend hours sorting spreadsheets yourself. Are you currently tracking monthly profit and product/service margins in one place, or piecing it together manually? If you’re open to it, I can share a quick preview of how a model for [their business type] works.</p>
+            </div>
+
+            <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-amber-800 uppercase">Pitch — Economics, Calculators &amp; Web</span>
+                <button onclick="copyScript('scriptEconWeb')" class="text-xs font-semibold text-slate-900 bg-white border border-slate-300 px-2.5 py-1 rounded-xl hover:bg-slate-100">Copy</button>
+              </div>
+              <p id="scriptEconWeb" class="text-xs text-slate-600 leading-relaxed">Hi [Name], I’m Kulani from Kulani Ops &amp; Admin Studio. Alongside Excel &amp; monthly reporting, we also build applied economics &amp; pricing feasibility models, custom interactive quote/ROI calculators, and modern business websites that help SA companies price accurately and convert more inquiries. If you’d like a custom calculator for your team or a refreshed website for [Business Name], I can send over a quick preview.</p>
+            </div>
+
+            <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-[#122b26] uppercase">Retainer Upsell After Build</span>
+                <button onclick="copyScript('scriptUpsell')" class="text-xs font-semibold text-slate-900 bg-white border border-slate-300 px-2.5 py-1 rounded-xl hover:bg-slate-100">Copy</button>
+              </div>
+              <p id="scriptUpsell" class="text-xs text-slate-600 leading-relaxed">Your new [Model / Website / Calculator] is live and set up. Most owners I build these for prefer not to spend time cleaning exports and updating tabs every month—so for R1,100/month, I handle your data updates, keep your workbook organized, and send a 1-page monthly profit &amp; cashflow report by the 5th. Want me to set you up on that monthly schedule?</p>
+            </div>
+
+            <div class="bg-slate-50/90 border border-slate-200 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="text-xs font-bold text-indigo-800 uppercase">Annual Compiled Report Pitch</span>
+                <button onclick="copyScript('scriptAnnual')" class="text-xs font-semibold text-slate-900 bg-white border border-slate-300 px-2.5 py-1 rounded-xl hover:bg-slate-100">Copy</button>
+              </div>
+              <p id="scriptAnnual" class="text-xs text-slate-600 leading-relaxed">Hi [Name], I’m Kulani from Kulani Ops &amp; Admin Studio. As businesses review their full-year numbers or prepare records for their accountant, pulling 12 months of bank statements, POS exports, and spreadsheets into one clear picture is a major headache. Alongside custom models and monthly reporting, I compile Annual Operational &amp; Financial Performance Reports—turning a full year of raw data into a reconciled master workbook and an executive PDF report breaking down monthly trends, top-earning products/services, cost leaks, and accountant-ready schedules. Would you like to see a sample structure for [Business Name]?</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Step Execution Roadmap -->
+        <div class="bg-[#122b26] text-slate-200 rounded-2xl p-5 space-y-2.5">
+          <h4 class="font-bold text-[#f0b429] text-sm uppercase tracking-wider">5-Step Execution Roadmap</h4>
+          <ol class="list-decimal pl-5 text-xs space-y-1.5 text-slate-200">
+            <li><strong class="text-white">Finalize Demo Workbook &amp; Calculator Proof (48 hrs):</strong> Build <code>KulaniOps_Demo_ProfitAndCashflow_v1.xlsx</code> with sample Rand figures and use this live site to showcase interactive calculators and economics models.</li>
+            <li><strong class="text-white">Prepare Multi-Tool &amp; Annual Report Proof:</strong> Pair your Excel workbook with a Power BI / Google Sheets view and a sample 6–8 page Annual Compilation layout.</li>
+            <li><strong class="text-white">Send Proposals Using the Built-In Quote Builder:</strong> Share instant ZAR estimates with 50% deposit / upfront monthly retainer terms.</li>
+            <li><strong class="text-white">Outreach to 20–30 Target Businesses:</strong> Contact local retailers, online stores, food spots, salons, and service providers needing clean spreadsheets, pricing models, custom calculators, or websites.</li>
+            <li><strong class="text-white">Deliver &amp; Scale:</strong> Run the ~2 hr/month client reporting workflow (delivered by the 5th), gather testimonials, and keep Online/WhatsApp Tutoring (R175/hr or R700/mo) as an optional secondary cash-flow track.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Toast Helper (Replaces alert())
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2800);
+    }
+
+    // Format ZAR Currency cleanly
+    function formatZAR(num) {
+      return 'R' + Math.round(num).toLocaleString('en-ZA');
+    }
+
+    // --- LIVE WORKBOOK & DASHBOARD SIMULATOR ---
+    let cashflowChartInstance = null;
+
+    const presets = {
+      retail: { rev: 145000, cogs: 72500, opex: 38000, ar: 14000 },
+      service: { rev: 95000, cogs: 19000, opex: 34000, ar: 28000 },
+      food: { rev: 210000, cogs: 115500, opex: 64000, ar: 6000 }
+    };
+
+    function applyPreset(key) {
+      const p = presets[key];
+      if (!p) return;
+      document.getElementById('simRev').value = p.rev;
+      document.getElementById('simCogs').value = p.cogs;
+      document.getElementById('simOpex').value = p.opex;
+      document.getElementById('simAr').value = p.ar;
+
+      // Update active Apple-style pill styling
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.className = 'preset-btn apple-tab-pill apple-tab-inactive-light px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+      });
+      const activeBtn = document.getElementById('preset-' + key);
+      if (activeBtn) {
+        activeBtn.className = 'preset-btn apple-tab-pill apple-tab-active-light px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+      }
+
+      updateSimulator();
+    }
+
+    function updateSimulator() {
+      const rev = Number(document.getElementById('simRev').value);
+      const cogs = Number(document.getElementById('simCogs').value);
+      const opex = Number(document.getElementById('simOpex').value);
+      const ar = Number(document.getElementById('simAr').value);
+
+      document.getElementById('simRevVal').textContent = formatZAR(rev);
+      document.getElementById('simCogsVal').textContent = formatZAR(cogs);
+      document.getElementById('simOpexVal').textContent = formatZAR(opex);
+      document.getElementById('simArVal').textContent = formatZAR(ar);
+
+      const grossProfit = rev - cogs;
+      const grossMargin = rev > 0 ? (grossProfit / rev) * 100 : 0;
+      const netCash = grossProfit - opex;
+      const netMargin = rev > 0 ? (netCash / rev) * 100 : 0;
+
+      // Simulate 12-month seasonality multipliers ending at current month
+      const factors = [0.82, 0.85, 0.88, 0.84, 0.90, 0.93, 0.91, 0.95, 0.98, 1.04, 1.08, 1.00];
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      const revSeries = factors.map(f => Math.round(rev * f));
+      const expSeries = factors.map(f => Math.round((cogs * f) + opex));
+      const netSeries = revSeries.map((r, i) => r - expSeries[i]);
+      const rolling12 = revSeries.reduce((acc, v) => acc + v, 0);
+      const arRatio = rev > 0 ? (ar / rev) * 100 : 0;
+
+      // Update KPI Cards
+      document.getElementById('kpiGrossProfit').textContent = formatZAR(grossProfit);
+      document.getElementById('kpiGrossMargin').textContent = grossMargin.toFixed(1) + '% Margin';
+
+      const kpiNetEl = document.getElementById('kpiNetCash');
+      kpiNetEl.textContent = formatZAR(netCash);
+      kpiNetEl.className = 'text-lg sm:text-xl font-display font-extrabold mt-1 ' + (netCash >= 0 ? 'text-emerald-600' : 'text-rose-600');
+      document.getElementById('kpiNetMargin').textContent = netMargin.toFixed(1) + '% Net';
+
+      document.getElementById('kpiRolling12').textContent = formatZAR(rolling12);
+      const threshEl = document.getElementById('kpiThresholdNote');
+      if (rolling12 >= 1000000) {
+        threshEl.textContent = 'Above R1M VAT watch';
+        threshEl.className = 'text-xs text-amber-600 font-medium mt-0.5';
+      } else {
+        threshEl.textContent = 'Below R1M threshold';
+        threshEl.className = 'text-xs text-emerald-600 font-medium mt-0.5';
+      }
+
+      document.getElementById('kpiArRatio').textContent = arRatio.toFixed(1) + '%';
+
+      // Diagnostic Message
+      let diag = '';
+      if (netCash < 0) {
+        diag = `Alert: Operating outflows exceed revenue by ${formatZAR(Math.abs(netCash))}/mo. A Unit Economics & Cost Audit is recommended immediately.`;
+      } else if (arRatio > 20) {
+        diag = `Gross margin is ${grossMargin.toFixed(1)}%, but ${arRatio.toFixed(1)}% (${formatZAR(ar)}) is tied up in overdue invoices. Aging tracker prioritized.`;
+      } else {
+        diag = `Gross margin is ${grossMargin.toFixed(1)}% with ${formatZAR(netCash)} monthly net cashflow. Trailing 12M turnover projects to ${formatZAR(rolling12)}.`;
+      }
+      document.getElementById('simInsightText').textContent = diag;
+
+      // Render or Update Chart.js
+      const ctx = document.getElementById('cashflowChart').getContext('2d');
+      if (cashflowChartInstance) {
+        cashflowChartInstance.data.datasets[0].data = revSeries;
+        cashflowChartInstance.data.datasets[1].data = expSeries;
+        cashflowChartInstance.data.datasets[2].data = netSeries;
+        cashflowChartInstance.update();
+      } else {
+        cashflowChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: months,
+            datasets: [
+              {
+                label: 'Monthly Revenue (R)',
+                data: revSeries,
+                backgroundColor: 'rgba(18, 43, 38, 0.90)',
+                borderRadius: 6,
+                order: 2
+              },
+              {
+                label: 'Total Outflows (R)',
+                data: expSeries,
+                backgroundColor: 'rgba(148, 163, 184, 0.55)',
+                borderRadius: 6,
+                order: 3
+              },
+              {
+                label: 'Net Cashflow (R)',
+                data: netSeries,
+                type: 'line',
+                borderColor: '#f0b429',
+                backgroundColor: '#f0b429',
+                borderWidth: 2.5,
+                tension: 0.35,
+                pointRadius: 3,
+                order: 1
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { boxWidth: 12, font: { size: 11 } }
+              },
+              tooltip: {
+                callbacks: {
+                  label: function(context) {
+                    return context.dataset.label + ': R' + Number(context.raw).toLocaleString('en-ZA');
+                  }
+                }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: {
+                  font: { size: 10 },
+                  callback: function(value) {
+                    return 'R' + (value / 1000) + 'k';
+                  }
+                },
+                grid: { color: '#F1F5F9' }
+              },
+              x: {
+                ticks: { font: { size: 10 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // --- 5-TAB WORKBOOK & ANNUAL REPORT EXPLORER ---
+    const modelTabDetails = {
+      tab1: `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900">Tab 1: <code>Raw_Transactions</code> (Untouched Data Ledger)</h4>
+            <span class="text-xs bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded font-medium">Never Overwritten</span>
+          </div>
+          <p class="text-xs text-slate-600">Stores raw bank CSV, Yoco/POS, and invoice rows cleanly without manual summary edits so every figure is traceable.</p>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl mt-2">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-700">
+                <tr><th class="p-2">Date</th><th class="p-2">Reference</th><th class="p-2">Description</th><th class="p-2">Channel</th><th class="p-2">Money_In</th><th class="p-2">Money_Out</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr><td class="p-2">2026-11-02</td><td class="p-2">INV-1042</td><td class="p-2">Online Order Bundle #42</td><td class="p-2">PayFast</td><td class="p-2 text-emerald-700 font-semibold">R4,850.00</td><td class="p-2">R0.00</td></tr>
+                <tr><td class="p-2">2026-11-03</td><td class="p-2">SUP-881</td><td class="p-2">Packaging &amp; Courier Batch</td><td class="p-2">FNB EFT</td><td class="p-2">R0.00</td><td class="p-2 text-slate-800 font-semibold">R1,620.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>`,
+      tab2: `
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">Tab 2: <code>Category_Rules</code> (Automated Classification Engine)</h4>
+          <p class="text-xs text-slate-600">Maps raw descriptions and categories into standardized <code>Flow_Type</code> (Revenue, COGS, OpEx, Owner_Draw) and <code>Cost_Behavior</code> (Fixed vs. Variable) using <code>XLOOKUP</code>.</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs font-mono text-slate-800">
+            Flow_Type: Revenue | COGS | OpEx | Owner_Draw &nbsp;•&nbsp; Cost_Behavior: Fixed | Variable | N/A &nbsp;•&nbsp; Target_Budget_Monthly
+          </div>
+        </div>`,
+      tab3: `
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">Tab 3: <code>Product_Margin</code> (Unit Economics Calculator)</h4>
+          <p class="text-xs text-slate-600">Calculates true profit per SKU/service after direct costs and payment/channel fees so you can reprice low-margin items.</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1 font-mono text-slate-800">
+            <div>Gross_Profit_ZAR: <code>=C2-D2-E2</code> (Selling_Price - Direct_Cost - Channel_Fee)</div>
+            <div>Gross_Margin_Pct: <code>=IFERROR(F2/C2, 0)</code> &nbsp;|&nbsp; Total_Gross_Profit: <code>=F2*H2</code></div>
+          </div>
+        </div>`,
+      tab4: `
+        <div class="space-y-2">
+          <h4 class="font-bold text-slate-900">Tab 4: <code>Rolling_12M_Tracker</code> (Monthly &amp; Trailing 12-Month Engine)</h4>
+          <p class="text-xs text-slate-600">Aggregates monthly inflows, outflows, and net cashflow automatically with <code>SUMIFS</code> and tracks trailing 12-month turnover.</p>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1 font-mono text-slate-800 overflow-x-auto">
+            <div>Monthly Revenue: <code>=SUMIFS(Raw_Transactions!$F$2:$F$5000, Raw_Transactions!$A$2:$A$5000, "&gt;="&amp;$A2, Raw_Transactions!$A$2:$A$5000, "&lt;="&amp;EOMONTH($A2,0))</code></div>
+            <div>Rolling 12M Turnover: <code>=SUM(C2:C13)</code></div>
+          </div>
+        </div>`,
+      annual: `
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-900">Annual Operational &amp; Management Compilation Report (6–8 Page PDF + Workbook)</h4>
+            <span class="text-xs bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded font-semibold">Year-End Executive Pack</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Page 1:</strong> Cover &amp; Executive Scorecard (Annual Revenue, Gross Margin %, Net Cashflow, Best Month, 4–5 Key Takeaways)</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Pages 2–3:</strong> 12-Month &amp; Q1–Q4 Financial Trend Analysis, Seasonality Chart &amp; Rolling 12M Turnover</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Page 4:</strong> 80/20 Pareto Breakdown by Product, Service &amp; Sales Channel</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Page 5:</strong> Fixed vs. Variable Cost Audit &amp; Top 10 Expense Variance Flags</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Page 6:</strong> Year-End Unpaid Receivables Aging (0–30 / 31–60 / 60+ days) &amp; Inventory Health</div>
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200"><strong>Pages 7–8:</strong> Accountant Handoff Schedules &amp; Next-Year Action Plan</div>
+          </div>
+        </div>`
+    };
+
+    function switchModelTab(tabKey) {
+      document.querySelectorAll('.model-tab-btn').forEach(btn => {
+        if (btn.id === 'btn-annual') {
+          btn.className = 'model-tab-btn apple-tab-pill apple-tab-inactive-dark px-3 py-1.5 rounded-xl text-xs font-semibold text-[#f0b429]';
+        } else {
+          btn.className = 'model-tab-btn apple-tab-pill apple-tab-inactive-dark px-3 py-1.5 rounded-xl text-xs font-semibold';
+        }
+      });
+
+      const activeBtn = document.getElementById('btn-' + tabKey);
+      if (activeBtn) {
+        activeBtn.className = 'model-tab-btn apple-tab-pill apple-tab-active-dark px-3 py-1.5 rounded-xl text-xs font-semibold' + (tabKey === 'annual' ? ' text-[#f0b429]' : '');
+      }
+
+      document.getElementById('modelTabContent').innerHTML = modelTabDetails[tabKey] || '';
+    }
+
+    // --- ECONOMICS & CUSTOM CALCULATOR SANDBOX ---
+    function switchSandbox(mode) {
+      const econPanel = document.getElementById('sandbox-econ');
+      const calcPanel = document.getElementById('sandbox-calc');
+      const econBtn = document.getElementById('sb-btn-econ');
+      const calcBtn = document.getElementById('sb-btn-calc');
+
+      if (mode === 'econ') {
+        econPanel.classList.remove('hidden');
+        calcPanel.classList.add('hidden');
+        econBtn.className = 'sb-tab-btn apple-tab-pill apple-tab-active-dark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+        calcBtn.className = 'sb-tab-btn apple-tab-pill apple-tab-inactive-dark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+      } else {
+        econPanel.classList.add('hidden');
+        calcPanel.classList.remove('hidden');
+        calcBtn.className = 'sb-tab-pill apple-tab-active-dark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+        econBtn.className = 'sb-tab-btn apple-tab-pill apple-tab-inactive-dark px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold';
+      }
+    }
+
+    function updateEconSandbox() {
+      const price = Number(document.getElementById('econPrice').value);
+      const varCost = Number(document.getElementById('econVarCost').value);
+      const fixed = Number(document.getElementById('econFixed').value);
+      const elast = Number(document.getElementById('econElasticity').value);
+
+      document.getElementById('econPriceVal').textContent = formatZAR(price);
+      document.getElementById('econVarCostVal').textContent = formatZAR(varCost);
+      document.getElementById('econFixedVal').textContent = formatZAR(fixed);
+
+      const elastLabel = Math.abs(elast) > 1 ? 'Elastic' : (Math.abs(elast) === 1 ? 'Unit Elastic' : 'Inelastic');
+      document.getElementById('econElasticityVal').textContent = `${elast.toFixed(2)} (${elastLabel})`;
+
+      const contrib = price - varCost;
+      const contribPct = price > 0 ? (contrib / price) * 100 : 0;
+      const beUnits = contrib > 0 ? Math.ceil(fixed / contrib) : 0;
+      const beRev = beUnits * price;
+      const demandShiftPct = elast * 10; // for +10% price hike
+
+      document.getElementById('econContrib').textContent = formatZAR(contrib);
+      document.getElementById('econContribPct').textContent = `${contribPct.toFixed(1)}% per sale`;
+      document.getElementById('econBeUnits').textContent = contrib > 0 ? `${beUnits.toLocaleString('en-ZA')} units` : 'Unprofitable';
+      document.getElementById('econBeRev').textContent = contrib > 0 ? `${formatZAR(beRev)} min revenue` : 'Price below variable cost';
+      document.getElementById('econSimDemand').textContent = `${demandShiftPct.toFixed(1)}% vol`;
+
+      const adviceEl = document.getElementById('econAdvice');
+      if (contrib <= 0) {
+        adviceEl.textContent = `Warning: Your unit selling price (${formatZAR(price)}) does not cover variable cost (${formatZAR(varCost)}). Every sale loses money before overheads.`;
+      } else if (Math.abs(elast) > 1) {
+        adviceEl.textContent = `At ${formatZAR(price)}/unit and ${formatZAR(varCost)} variable cost, break-even is ${beUnits.toLocaleString('en-ZA')} sales/month (${formatZAR(beRev)}). Because demand is elastic (${elast.toFixed(2)}), a +10% price hike drops volume by ~${Math.abs(demandShiftPct).toFixed(1)}%—focus on value bundles or supplier cost trimming.`;
+      } else {
+        adviceEl.textContent = `At ${formatZAR(price)}/unit, break-even is ${beUnits.toLocaleString('en-ZA')} sales/month (${formatZAR(beRev)}). Because demand is relatively inelastic (${elast.toFixed(2)}), a +10% price increase only reduces volume by ~${Math.abs(demandShiftPct).toFixed(1)}%, directly expanding net profit.`;
+      }
+    }
+
+    function updateCustomCalc() {
+      const total = Number(document.getElementById('calcProjectVal').value);
+      const depPct = Number(document.getElementById('calcDepositPct').value);
+      const months = Number(document.getElementById('calcMonths').value);
+
+      document.getElementById('calcProjectValText').textContent = formatZAR(total);
+      document.getElementById('calcDepositPctText').textContent = depPct + '%';
+      document.getElementById('calcMonthsText').textContent = months + (months === 1 ? ' month' : ' months');
+
+      const deposit = total * (depPct / 100);
+      const balance = total - deposit;
+      const monthly = balance / months;
+
+      document.getElementById('calcDepositOut').textContent = formatZAR(deposit);
+      document.getElementById('calcBalanceOut').textContent = formatZAR(balance);
+      document.getElementById('calcMonthlyOut').textContent = formatZAR(monthly) + '/mo';
+    }
+
+    // --- SERVICE CATEGORY FILTER ---
+    function filterServices(cat) {
+      document.querySelectorAll('.srv-filter-btn').forEach(btn => {
+        btn.className = 'srv-filter-btn apple-tab-pill apple-tab-inactive-light px-3.5 py-2 rounded-xl text-xs font-semibold';
+      });
+      const activeBtn = document.getElementById('srv-tab-' + cat);
+      if (activeBtn) {
+        activeBtn.className = 'srv-filter-btn apple-tab-pill apple-tab-active-light px-3.5 py-2 rounded-xl text-xs font-semibold';
+      }
+
+      document.querySelectorAll('.service-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // --- QUOTE BUILDER LOGIC ---
+    function selectQuotePreset(presetValue) {
+      const select = document.getElementById('baseServiceSelect');
+      if (presetValue === 'bi') {
+        // Check the Power BI add-on and scroll to builder
+        document.querySelectorAll('.quote-addon').forEach(cb => {
+          if (cb.dataset.name.includes('Power BI')) cb.checked = true;
+        });
+      } else {
+        select.value = presetValue;
+      }
+      calculateQuote();
+      document.getElementById('quote-builder').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculateQuote() {
+      const select = document.getElementById('baseServiceSelect');
+      const selectedOption = select.options[select.selectedIndex];
+      let minTotal = Number(selectedOption.dataset.min);
+      let maxTotal = Number(selectedOption.dataset.max);
+      const billingType = selectedOption.dataset.type;
+      const serviceLabel = selectedOption.text.split('(')[0].trim();
+
+      const selectedAddons = [];
+      document.querySelectorAll('.quote-addon:checked').forEach(cb => {
+        minTotal += Number(cb.dataset.min);
+        maxTotal += Number(cb.dataset.max);
+        selectedAddons.push(cb.dataset.name);
+      });
+
+      const suffix = billingType === 'monthly' ? ' / mo' : '';
+      const rangeText = `${formatZAR(minTotal)} – ${formatZAR(maxTotal)}${suffix}`;
+      document.getElementById('quoteTotalRange').textContent = rangeText;
+
+      const termsText = billingType === 'monthly'
+        ? 'Terms: Monthly retainer billed in advance • Executive PDF report delivered by the 5th'
+        : 'Terms: 50% deposit upfront • 50% upon delivery (1–2 revision rounds included)';
+      document.getElementById('quoteBillingTerms').textContent = termsText;
+
+      const bizName = document.getElementById('clientBizName').value.trim() || '[My Business Name]';
+      const dataSource = document.getElementById('clientDataSource').value;
+      const addonLine = selectedAddons.length > 0 ? `\n• Add-Ons: ${selectedAddons.join(', ')}` : '';
+
+      const message = `Hi Kulani (Kulani Ops & Admin Studio),\n\nI’d like to request a quote / book an intake for ${bizName}:\n• Primary Service: ${serviceLabel}${addonLine}\n• Primary Data Source: ${dataSource}\n• Estimated Budget Range: ${rangeText}\n\nPlease let me know your availability for a quick scope & data intake check.`;
+
+      document.getElementById('quoteMessageOutput').value = message;
+      document.getElementById('mailtoQuoteLink').href = `mailto:kulani0762765671@gmail.com?subject=${encodeURIComponent('Quote Request — ' + bizName)}&body=${encodeURIComponent(message)}`;
+      document.getElementById('whatsappQuoteLink').href = `https://wa.me/27762765671?text=${encodeURIComponent(message)}`;
+    }
+
+    function copyQuoteMessage() {
+      const textarea = document.getElementById('quoteMessageOutput');
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('Quote inquiry brief copied to clipboard!');
+    }
+
+    // --- BOOKING & CALLBACK PLATFORM LOGIC ---
+    let activeDispatchChannel = 'whatsapp';
+
+    function setDispatchChannel(channel) {
+      activeDispatchChannel = channel;
+    }
+
+    function setBookingType(typeLabel) {
+      document.getElementById('bookingTypeInput').value = typeLabel;
+      const map = {
+        '20-Min Free Discovery Call': 'btype-call',
+        'Project Quote & Scope Review': 'btype-quote',
+        'Callback / Leave Details': 'btype-callback'
+      };
+      document.querySelectorAll('.btype-btn').forEach(btn => {
+        btn.className = 'btype-btn apple-tab-pill apple-tab-inactive-dark py-2.5 px-3 rounded-xl text-xs font-semibold text-center';
+      });
+      const activeId = map[typeLabel];
+      if (activeId && document.getElementById(activeId)) {
+        document.getElementById(activeId).className = 'btype-btn apple-tab-pill apple-tab-active-dark py-2.5 px-3 rounded-xl text-xs font-semibold text-center';
+      }
+      syncBookingPreview();
+    }
+
+    function buildBookingPacket() {
+      const type = document.getElementById('bookingTypeInput').value;
+      const name = document.getElementById('bkName').value.trim() || '[Client Name]';
+      const biz = document.getElementById('bkBusiness').value.trim() || 'Not specified';
+      const phone = document.getElementById('bkPhone').value.trim() || '[Client Phone]';
+      const email = document.getElementById('bkEmail').value.trim() || 'Not specified';
+      const service = document.getElementById('bkService').value;
+      const dateVal = document.getElementById('bkDate').value || 'Next available day';
+      const timeVal = document.getElementById('bkTime').value;
+      const notes = document.getElementById('bkNotes').value.trim() || 'Looking forward to discussing scope and next steps.';
+
+      return `NEW BOOKING / ENQUIRY — KULANI OPS & ADMIN STUDIO\n• Request Type: ${type}\n• Name: ${name}\n• Business: ${biz}\n• Phone / WhatsApp: ${phone}\n• Email: ${email}\n• Service Needed: ${service}\n• Preferred Slot: ${dateVal} | ${timeVal}\n• Brief: ${notes}`;
+    }
+
+    function syncBookingPreview() {
+      const box = document.getElementById('bookingPreviewBox');
+      if (box) {
+        box.value = buildBookingPacket();
+      }
+    }
+
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const packet = buildBookingPacket();
+      syncBookingPreview();
+
+      const name = document.getElementById('bkName').value.trim() || 'Client';
+      const service = document.getElementById('bkService').value;
+
+      document.getElementById('bookingConfirmationBanner').classList.remove('hidden');
+
+      if (activeDispatchChannel === 'whatsapp') {
+        const waUrl = `https://wa.me/27762765671?text=${encodeURIComponent(packet)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        showToast('Opening WhatsApp to notify Kulani (076 276 5671)...');
+      } else {
+        const subject = `Booking / Enquiry: ${service} — ${name}`;
+        const mailUrl = `mailto:kulani0762765671@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(packet)}`;
+        window.location.href = mailUrl;
+        showToast('Opening Email to notify kulani0762765671@gmail.com...');
+      }
+    }
+
+    function copyBookingPacket() {
+      const box = document.getElementById('bookingPreviewBox');
+      box.select();
+      box.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      showToast('Booking details copied to clipboard!');
+    }
+
+    function copyTextValue(val, toastMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = val;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(toastMsg);
+    }
+
+    // --- FOUNDER PLAYBOOK MODAL ---
+    function openPlaybookModal() {
+      document.getElementById('playbookModal').classList.remove('hidden');
+    }
+    function closePlaybookModal() {
+      document.getElementById('playbookModal').classList.add('hidden');
+    }
+    function copyScript(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Outreach script copied to clipboard!');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('bkDate');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+      updateSimulator();
+      switchModelTab('tab1');
+      updateEconSandbox();
+      updateCustomCalc();
+      calculateQuote();
+      syncBookingPreview();
+    });
+  </script>
+</body>
+</html>
